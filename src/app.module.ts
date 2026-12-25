@@ -13,7 +13,7 @@ export class AppController {
 
 @Module({
   imports: [
-    MongooseModule.forRoot('mongodb://localhost:27017/nest-pos'), // เชื่อมต่อกับ MongoDB
+    MongooseModule.forRoot(process.env.MONGODB_URI || 'mongodb://localhost:27017/nest-pos'), // เชื่อมต่อกับ MongoDB
     ItemsModule,
     OrderModule,
     RecipesModule
